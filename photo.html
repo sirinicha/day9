@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사진</title>
+<style>
+  :root{
+    --bg:#0e0e10;
+    --ink:#f2efe9;
+    --muted:#8a867d;
+    --line:#26252a;
+    --accent:#d9ff3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    gap:20px;
+  }
+  .frame{
+    width:100%;
+    max-width:520px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#161519;
+  }
+
+  /* ====== 여기에 이미지가 들어갑니다 ====== */
+  .photo{
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    background:
+      repeating-linear-gradient(45deg,#1c1b20 0 12px,#161519 12px 24px);
+    min-height:280px;
+  }
+  /* ===================================== */
+
+  .meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:0.02em;
+  }
+  .status{display:flex;align-items:center;gap:8px}
+  .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    animation:pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .btn{
+    appearance:none;border:1px solid var(--line);
+    background:transparent;color:var(--ink);
+    font:inherit;font-size:13px;
+    padding:8px 14px;border-radius:8px;
+    cursor:pointer;transition:.15s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+
+  <div class="frame">
+   <img src="day9.jpg" alt="day9.jpg">
+    <img id="photo" class="photo" src="" alt="사진">
+    <div class="meta">
+      <span class="status"><span class="dot"></span><span id="msg">다운로드 준비 중…</span></span>
+      <button class="btn" id="manual">다시 받기</button>
+    </div>
+  </div>
+
+<script>
+  // ▼ 다운로드할 이미지 파일 경로와 저장될 파일 이름을 지정하세요
+  const IMAGE_SRC  = "day9.jpg";   // ← 이미지 파일 경로
+  const SAVE_NAME  = "day9.jpg";   // ← 저장될 파일 이름
+
+  const img = document.getElementById("photo");
+  const msg = document.getElementById("msg");
+  img.src = IMAGE_SRC;
+
+  function download(){
+    const a = document.createElement("a");
+    a.href = IMAGE_SRC;
+    a.download = SAVE_NAME;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    msg.textContent = "다운로드 완료";
+  }
+
+  // 이미지 로드 후 자동 다운로드
+  img.addEventListener("load", () => setTimeout(download, 600));
+  img.addEventListener("error", () => { msg.textContent = "이미지를 찾을 수 없어요"; });
+  document.getElementById("manual").addEventListener("click", download);
+</script>
+</body>
+</html>
